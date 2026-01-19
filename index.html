@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Серёга — легенда школы</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rubik', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 30px 30px;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M10,10 L90,10 L90,90 L10,90 Z" fill="none" stroke="white" stroke-width="2"/><text x="50" y="50" font-family="Arial" font-size="14" fill="white" text-anchor="middle" dominant-baseline="middle">Был в мыслях</text></svg>');
+            background-repeat: repeat;
+            background-size: 150px;
+        }
+        
+        h1 {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            position: relative;
+        }
+        
+        .tag {
+            display: inline-block;
+            background-color: #ffcc00;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 0 5px;
+            transform: rotate(-2deg);
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+            gap: 2rem;
+        }
+        
+        .text-content {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 8px solid #2575fc;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .text-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,20 Q40,5 60,20 T100,20" fill="none" stroke="%232575fc" stroke-width="2" opacity="0.1"/><path d="M10,40 Q30,25 50,40 T90,40" fill="none" stroke="%232575fc" stroke-width="2" opacity="0.1"/><path d="M5,60 Q25,45 45,60 T85,60" fill="none" stroke="%232575fc" stroke-width="2" opacity="0.1"/></svg>');
+            background-repeat: no-repeat;
+            background-position: top right;
+        }
+        
+        .quote {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #6a11cb;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            border-radius: 10px;
+            background-color: #f0f7ff;
+            border-left: 5px solid #ffcc00;
+            border-right: 5px solid #ffcc00;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .features {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .feature-box {
+            background-color: white;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid;
+            transition: transform 0.3s;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .math {
+            border-top-color: #ff6b6b;
+        }
+        
+        .homework {
+            border-top-color: #4ecdc4;
+        }
+        
+        .lessons {
+            border-top-color: #ffd166;
+        }
+        
+        .personality {
+            border-top-color: #6a11cb;
+        }
+        
+        .feature-icon {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        
+        .notebook {
+            background-color: #fff;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            position: relative;
+        }
+        
+        .notebook::before {
+            content: "Тетрадь Серёги";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #fff;
+            padding: 0 10px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .notebook-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            text-shadow: 1px 1px 0 #ccc;
+        }
+        
+        .graffiti {
+            position: absolute;
+            font-size: 1rem;
+            color: #6a11cb;
+            font-weight: bold;
+            transform: rotate(-15deg);
+            opacity: 0.7;
+        }
+        
+        .graffiti-1 {
+            top: 10px;
+            left: 30px;
+        }
+        
+        .graffiti-2 {
+            bottom: 20px;
+            right: 40px;
+            transform: rotate(10deg);
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .legend {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+        }
+        
+        .conclusion {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .text-content, .features {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Серёга</h1>
+            <div class="subtitle">Притча во языцех всей школы и головная боль учителей</div>
+            <div>
+                <span class="tag">мастер академического саботажа</span>
+                <span class="tag">душа компании</span>
+                <span class="tag">граффити-художник</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="text-content">
+                <div class="graffiti graffiti-1">#неучусь</div>
+                <div class="graffiti graffiti-2">скейт > уроки</div>
+                
+                <p>Серёга не просто двоечник, он — <span class="highlight">мастер академического саботажа</span>. Его учебник математики девственно чист, а вот обложка испещрена шедеврами граффити. Домашнее задание для него — пустой звук.</p>
+                
+                <p>Если он вдруг приносит тетрадь, то в ней красуется гордое: <span class="highlight">«Был в мыслях»</span>. А мысли его вечно витают где-то далеко от класса: то в скейт-парке, то в компьютерной игре, то просто за окном, где летает ворона.</p>
+                
+                <div class="quote">"Сделано в стиле минимализм"<br>— его девиз на контрольных</div>
+                
+                <p>На уроках он либо отчаянно зевает, либо строит из учебников башни, либо ведёт оживлённую переписку с соседом по парте, полностью игнорируя объяснения. На прямой вопрос учителя он может блеснуть остроумием, но никогда — знанием.</p>
+                
+                <p>Контрольные работы для него — пять минут творчества, после которых он сдаёт листок с одним лишь ФИО и загадочной фразой <span class="highlight">«Сделано в стиле минимализм»</span>.</p>
+                
+                <div class="notebook">
+                    <div class="notebook-text">Был в мыслях</div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-box math">
+                    <div class="feature-title">
+                        <i class="fas fa-calculator feature-icon"></i> Учебник математики
+                    </div>
+                    <p>Девственно чист внутри, но снаружи — настоящая галерея граффити. Формулы и теоремы уступили место скетчам скейтов и игровым персонажам.</p>
+                </div>
+                
+                <div class="feature-box homework">
+                    <div class="feature-title">
+                        <i class="fas fa-home feature-icon"></i> Домашнее задание
+                    </div>
+                    <p>Пустой звук. В лучшем случае — тетрадь с философским "Был в мыслях". В мыслях он действительно бывает часто, но только не о школьной программе.</p>
+                </div>
+                
+                <div class="feature-box lessons">
+                    <div class="feature-title">
+                        <i class="fas fa-chalkboard-teacher feature-icon"></i> Поведение на уроках
+                    </div>
+                    <p>Зевание, строительство башен из учебников, активная переписка с соседом. Внимание учителя привлекает только остроумием, но не знаниями.</p>
+                </div>
+                
+                <div class="feature-box personality">
+                    <div class="feature-title">
+                        <i class="fas fa-heart feature-icon"></i> Характер
+                    </div>
+                    <p>При этом Серёга — душа компании. Он всегда в центре событий, полон авантюрных идей и заразительного смеха. Его энергия и ум уходят в мир за стенами класса.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="legend">Легенда школьных коридоров</div>
+            <div class="conclusion">
+                Серёга — плохой ученик не из-за глупости, а из-за тотального, принципиального отсутствия интереса к школьной программе. Вся его энергия и ум уходят в мир, который находится за стенами класса. Школа для него — не место знаний, а досадная пауза между настоящей жизнью.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Добавим немного интерактивности
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация появления блоков при прокрутке
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Настройка начального состояния для анимации
+            const featureBoxes = document.querySelectorAll('.feature-box');
+            const textContent = document.querySelector('.text-content');
+            
+            featureBoxes.forEach(box => {
+                box.style.opacity = '0';
+                box.style.transform = 'translateY(20px)';
+                box.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(box);
+            });
+            
+            textContent.style.opacity = '0';
+            textContent.style.transform = 'translateY(20px)';
+            textContent.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(textContent);
+            
+            // Интерактивность для тетради
+            const notebook = document.querySelector('.notebook');
+            notebook.addEventListener('click', function() {
+                const text = this.querySelector('.notebook-text');
+                const phrases = [
+                    "Был в мыслях",
+                    "Думал о скейте",
+                    "В игре был",
+                    "Смотрел в окно",
+                    "Минимализм",
+                    "Сделано с душой"
+                ];
+                const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+                text.textContent = randomPhrase;
+                
+                // Анимация изменения
+                text.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    text.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
